@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+web/area-cameras/runtime/*
+!web/area-cameras/runtime/.gitkeep
+!web/area-cameras/runtime/README.md
+zone-board-prototype-runtime/
+*.log
+.DS_Store

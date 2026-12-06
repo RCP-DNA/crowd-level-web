@@ -1,0 +1,1392 @@
+@charset "UTF-8";
+
+
+/*このCSSファイルにおける、メディアクエリの分け方
+※各画面サイズ共通クラス
+
+※PC*******1081~　tablet横、PC　
+※タブレット******415~1080　タブレット縦　スマホ横　及びiPad miniなど 
+※スマホ縦　iphone6,7,8及び　pluse*********~414
+*/
+
+/*PC*/
+@media (min-width : 1081px ) and (max-width : 1599px ){
+}
+/*タブレット*/
+@media ( min-width : 641px ) and (max-width : 1080px ){
+}
+/*スマホサイズ*/
+@media (max-width : 640px ){
+}
+
+/*スクリーン幅検出テスト*/
+/* Default style for extra small devices (like iPhone SE) */
+body {
+    background-color: #ddd;
+}
+
+/* Small devices (phones, 576px and up) */
+@media (min-width: 576px) {
+    body {
+        background-color: #edd;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    body {
+        background-color: #ede
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    body {
+        background-color: #dde;
+    }
+}
+
+/* Extra large devices (large desktops, 1600px and up) */
+@media (min-width: 1600px) {
+    body {
+        background-color: lightyellow;
+    }
+}
+/* XX large devices (large desktops, 2000px and up) */
+@media (min-width: 2000px) {
+    body {
+        background-color: black;
+		}
+}
+
+/*=============================================================
+Customized for the area-cameras view
+=============================================================*/
+		/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1600px) {
+    #client {
+	width:100%;
+	margin:0 auto;
+	}
+	}
+	/*PC*/
+@media (min-width : 1025px ) and (max-width : 1599px ){
+#client {
+	width:500px;
+	margin:0 auto;
+	}
+
+}
+/*タブレット大*/
+@media ( min-width : 800px ) and (max-width : 1024px ){
+		#client {
+	width:412px;
+	margin:0 auto;
+	}
+
+}
+/*タブレット小*/
+@media ( min-width : 641px ) and (max-width : 799px ){
+	#client {
+	width:412px;
+	margin:0 auto;
+	}
+
+}
+
+/*スマホサイズ*/
+@media (max-width : 640px ){
+		#client {
+		width:min(100%, 32rem);
+		margin:0 auto;
+			}
+
+		}
+
+
+/* 店舗名は語中で折り返さない。小幅では見出し幅に合わせて縮小する。 */
+#client .store-name {
+	display:inline-block;
+	max-width:100%;
+	white-space:nowrap;
+	line-height:1.15;
+	font-size:clamp(1.4rem, 6vw, 2.5rem);
+}
+
+@media (min-width : 1025px ) and (max-width : 1599px ){
+	#client .store-name { font-size:clamp(2.5rem, 4.8vw, 3rem); }
+}
+
+@media (min-width:1600px) {
+	#client .store-name { font-size:inherit; }
+}
+
+
+/*=============================================================
+Initialize
+=============================================================*/
+body {
+	/*background-color:#eee;*/
+	text-align:center;
+	color:#fff;
+	fofont-family: "BIZ UDPGothic", sans-serif;
+	font-feature-settings: "palt";
+	font-size:62.5%;
+}
+
+*, *:before, *:after {/*全てborder-boxに*/
+    -webkit-box-sizing: border-box;
+       -moz-box-sizing: border-box;
+         -o-box-sizing: border-box;
+        -ms-box-sizing: border-box;
+            box-sizing: border-box;
+}
+
+		
+h1,h2,h3,h4,ul,li,dl,dt,dd, p {
+margin:0;/*必須*/
+padding:0;
+border:0;
+}
+		
+li {
+list-style:none;
+}
+
+/*=============================================================
+動的に表示／非表示 制御
+=============================================================*/
+/*各サイズ共通*/
+.hiding {display:none!important;}
+.appearing {display:block;}
+
+/*=============================================================
+Common UI
+=============================================================*/
+/* Extra large devices (large desktops, 1600px and up) */
+@media (min-width: 1600px) {
+	.xlarge {display:block;}
+	.pc {display:none;}
+	.mobile{display:none;}
+	
+	body{
+	width:100%;
+	}
+		
+	#wrap {
+		width:100%;
+		margin:0 auto;
+		padding:1rem;
+		overflow: hidden;
+		background-color:#ddd;
+		border-radius:50px 50px 50px 50px;
+	}
+	
+	.sheet {
+	width:95%;
+	margin:10px auto 10px;
+	padding:50px;
+	overflow: hidden;
+	background-color:#0082cc;
+	}
+	/*	
+	.note {
+		margin:0 16%;
+		text-align:left;
+		font-size:4.5em;
+		color:lightgray;
+	}
+	*/
+		
+		/* 大画面表示用レイアウト　*/
+		#horizon {
+			margin-top:8rem;
+			display:grid;
+			grid-template-rows: 50rem;
+			grid-template-columns: 1fr 1fr;
+			width:100%;
+		}
+		
+		.box {
+			border-top: 0;
+		}
+		
+#type_a {
+			grid-column:1/2;
+		}
+#type_b {
+			grid-column:2/3;
+		}
+		#type_a img, #type_b img {
+			transform: scale(1.75);
+			transform-origin: center top ;
+		}
+		
+		.note {
+			display:none;
+		margin:0 16%;
+		text-align:left;
+		font-size:4.5em;
+		color:lightgray;
+	}
+		
+}
+
+/* 1600〜2100px: 横並びのカメラ画像を各カラム内に収める */
+@media (min-width: 1600px) and (max-width: 2100px) {
+	#horizon {
+		margin-top: 1rem;
+		margin-left: -30px;
+		width: calc(100% + 60px);
+		grid-template-rows: auto;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: 20px;
+	}
+	#type_a, #type_b {
+		width: 100%;
+		margin: 0;
+	}
+	#type_a img, #type_b img {
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		transform: none;
+	}
+	#charts .graph-day-picker {
+		margin-top: 3rem;
+	}
+}
+
+/*PC*/
+@media (min-width : 1025px ) and (max-width : 1599px ){
+		/*デバイスにより表示／非表示 を制御するためのクラス。*/
+.xlarge {display:none;}
+.pc {display:block;}
+.mobile{display:none;}
+	
+body{
+		width:100%;
+	}
+	
+#wrap {
+	width:100%;
+	max-width:1024px;/*iphone11のレンダリングサイズ*/
+	margin:0 auto;
+	padding:15px 10px;
+	overflow: hidden;
+	background-color:#ddd;
+			border-radius:20px 20px 20px 20px;
+
+}
+
+.sheet {
+	width:95%;
+	margin:10px auto 10px;
+	padding:10px;
+	overflow: hidden;
+	background-color:#0082cc;
+			border-radius:20px 20px 20px 20px;
+												border:solid 1px lightblue;
+	}
+		
+.box {
+	border-top:solid 1px lightblue;
+		}
+
+.note {
+	margin:0 7%;
+	text-align:left;
+	font-size:2.5em;
+	color:lightgray;
+}
+}
+
+/*タブレット*/
+@media ( min-width : 415px ) and (max-width : 1024px ){
+.xlarge{display:none;}
+.pc {display:block;}
+.mobile{display:none;}
+
+	
+body{
+	max-width:1024px;/*iphone11のレンダリングサイズ*/
+	width:100%;
+	}
+	
+#wrap {
+	width:100%;
+	margin:0 auto;
+	padding:15px 10px;
+	overflow: hidden;
+	background-color:#ddd;
+	border-radius:20px 20px 20px 20px;
+}
+
+.sheet {
+	width:95%;
+	margin:10px auto 10px;
+	padding:10px;
+	overflow: hidden;
+	background-color:#0082cc;
+	border-radius:20px 20px 20px 20px;
+	}
+	
+.box {
+	border-top:solid 1px lightblue;
+		}
+		
+.note {
+	margin:0;
+	text-align:left;
+	font-size:2.0em;
+	color:lightgray;
+}
+}
+
+/*スマホサイズ*/
+@media (max-width : 640px ){
+.xlarge{display:none;}
+.pc {display:none;}
+.mobile{display:block;}
+	
+body{
+		max-width:640px;
+		width:100%;
+	}
+	
+#wrap {
+	width:100%;
+	margin:0 auto;
+		padding:15px 10px;
+		overflow: hidden;
+	background-color:#ddd;
+	border-radius:20px 20px 20px 20px;
+}
+
+.sheet {
+	width:95%;
+	margin:10px auto 10px;
+		padding:10px;
+		overflow: hidden;
+	background-color:#0082cc;
+	border-radius:20px 20px 20px 20px;
+		}
+.box {
+	border-top:solid 1px lightblue;
+}
+		
+.note {
+	margin:0;
+	text-align:left;
+	font-size:1.0rem;
+	color:lightgray;
+}
+}
+
+/*各サイズ共通*/
+.box {
+	clear:both;
+	width:95%;
+	margin:0 auto;
+	text-align:center;
+	padding-top:1rem;
+}
+img  {/*全ての画像（アイコン、静止画像）*/
+	width:auto;
+    height:auto;
+    max-width:100%;
+	max-height:100%;
+	margin:0 auto;
+}
+
+div ul li img {/*アイコンのみ*/
+	height:2.5em!important;
+}
+.pointer:hover {
+	/*border-bottom: solid 0px #C8CFD2;*/
+	cursor:pointer;
+	/*color:#ffffff;*/
+	}
+/*=============================================================
+header & footer
+=============================================================*/
+/* Extra large devices (large desktops, 1600px and up) */
+@media (min-width: 1600px) {
+		
+		#logo {
+	width:152px;
+	height:128px;
+		}
+		
+		.xlarge {
+		font-size:7.5rem;	
+		}
+	
+#place {
+	font-size:6.2rem;
+	}
+	
+.present_time {
+	font-size:6.5em;
+	}
+		
+}
+
+/*PC*/
+@media (min-width : 1025px ) and (max-width : 1599px ){
+	
+	#logo {
+	width:76.2px;
+	height:64.4px;
+	}
+	
+#place {
+	font-size:3.2rem;
+	}
+	
+.present_time {
+	font-size:3.5em;
+	}
+	
+	
+}
+/*タブレット*/
+@media ( min-width : 641px ) and (max-width : 1024px ){
+	
+	#logo {
+	width:60px;
+	}
+	
+	@media ( min-width : 800px ) and (max-width : 1024px ){
+#place {
+	font-size:2.8rem;
+		}
+	}
+	@media ( min-width : 641px ) and (max-width : 799px ){
+#place {
+	font-size:2.0rem;
+		}
+	}
+	
+.present_time {
+	font-size:3em;
+	}
+	
+	}
+/*スマホサイズ*/
+@media (max-width : 640px ){	
+	
+	#logo {
+	width:60px;
+	}
+	
+#place {
+	font-size:1.8rem;
+	}
+	
+.present_time {
+	font-size:2em;
+	}
+	
+	}
+/*各サイズ共通*/
+footer{font-size:2.0em;}
+
+/*=============================================================
+混雑表示部分
+=============================================================*/
+/* Extra large devices (large desktops, 1600px and up) */
+	@media (min-width: 1600px) {
+		
+		.box h1 {font-size:6.0rem;}
+.box h2 {font-size:5.5rem;padding:2rem 0;}
+.box h3 {font-size:4.0rem;}
+.box ul {font-size:6.0rem;}
+.box p {font-size:4.5rem;}
+		
+	}
+/*PC*/
+@media (min-width : 1025px ) and (max-width : 1599px ){
+
+h1 {font-size:4.0rem;}
+h2 {font-size:3.5rem;padding:1rem 0;}
+h3 {font-size:2.0rem;}
+ul {font-size:4.0rem;}
+p {font-size:3.0rem;}
+	
+}
+/*タブレット*/
+@media ( min-width : 641px ) and (max-width : 1024px ){
+
+h1 {font-size:3.0rem;}
+h2 {font-size:2.6rem;padding:1rem 0;}
+h3 {font-size:3.0rem;}
+ul {font-size:3.0rem;}
+p {font-size:2.5rem;}
+	
+}
+/*スマホサイズ*/
+@media (max-width : 640px ){
+
+h1 {font-size:2.5rem;}
+h2 {font-size:2.0rem;padding:1rem 0;}
+h3 {font-size:1.0rem;}
+ul {font-size:1.8rem;}
+p {font-size:1.8rem;}
+	
+}
+
+/*各サイズ共通*/
+ul {
+	/*display:none;*/
+	margin:2.0rem auto;
+}
+.closed dl {
+	display:grid;
+	grid:1.2em 1.2em 1.2em / 4em 9em;
+	width:13em;
+	margin:0 auto;
+}
+
+/*混雑レベル フォントサイズ*/
+ul li:nth-child(1) { /*混雑レベル文言*/
+	font-weight:bold;
+	font-size:1.5em;
+}
+ul li:nth-child(2) { /*混雑レベル文言*/
+	font-weight:bold;
+	font-size:0.7em;
+}
+ul li:nth-child(3) { /*コメント部分*/
+	font-size:0.5em;
+}
+
+
+/*混雑レベル文言の色の指定*/
+.density_mid li:nth-child(2) {
+	color:yellow;
+}
+.density_high li:nth-child(2) {
+	color:orange;
+}
+.lock_down li:nth-child(2) {
+	color:red;
+}
+.closed li:nth-child(2) {
+	color:#ee8;
+}
+
+/*ホネホネ画像の明度*/
+img.hone_0, img.hone_1 {
+	filter: brightness(200%);
+	filter: contrast(80%);
+}
+
+
+/*=============================================================
+nv ナビゲーション
+=============================================================*/
+/* Extra large devices (large desktops, 1200px and up) */
+	@media (min-width: 1600px) {
+		
+			.nv {
+		width:95% ;
+		margin:0 auto;
+		font-size:2.0rem;
+			color:lightblue;
+	}
+	.nv dl{
+		width:90%;
+		margin:0.3rem auto 0;
+		padding:0.3rem;	
+		overflow:auto;
+	}	
+
+	.nv dt{
+		float:left;
+		width:35%;
+		padding-top:0.7rem;
+		padding-right:1.5rem;
+		text-align:right;
+		font-size:1.0rem;
+	}
+	.nv dd{
+		float:left;
+		width:65%;
+		text-align:left;
+		}
+	}
+/*PC*/
+@media (min-width : 1025px ) and (max-width : 1599px ) {
+	.nv {
+		width:95% ;
+		margin:0 auto;
+		font-size:2.0rem;
+			color:lightblue;
+	}
+	.nv dl{
+		width:90%;
+		margin:0.3rem auto 0;
+		padding:0.3rem;	
+		overflow:auto;
+	}	
+
+	.nv dt{
+		float:left;
+		width:35%;
+		padding-top:0.7rem;
+		padding-right:1.5rem;
+		text-align:right;
+		font-size:1.0rem;
+	}
+	.nv dd{
+		float:left;
+		width:65%;
+		text-align:left;
+		}
+}
+/*タブレット*/
+@media ( min-width : 641px ) and (max-width : 1024px ){
+	.nv {
+	width:95% ;
+	margin:0 auto;
+		font-size:1.6rem;
+		color:lightblue;
+	}
+	.nv dl{
+		width:90%;
+		margin:0.3rem auto 0;
+		padding:0.3rem;	
+		overflow:auto;
+	}	
+	
+	.nv dt{
+		float:left;
+		width:30%;
+			padding-top:0.35rem;
+			padding-right:1.0rem;
+		text-align:right;
+		font-size:1.0rem;
+	}
+	.nv dd{
+		float:left;
+		width:70%;
+		text-align:left;
+		}
+}
+/*スマホサイズ*/
+@media (max-width : 640px ){
+	.nv {
+		width:95% ;
+		/*text-align:center;*/
+		color:lightblue;
+		overflow:auto;
+		/*border:solid 1px red;*/
+	}
+	.nv dl{
+		width:90%;
+		margin:0.3rem auto 0;
+		overflow:auto;
+	}	
+	
+	.nv dt{
+		float:left;
+		width:30%;
+			padding-top:0.35rem;
+			padding-right:0.5rem;
+		
+		text-align:right;
+		font-size:1.0rem;
+	}
+	.nv dd{
+		float:left;
+		width:70%;
+			text-align:left;
+			font-size:1.6rem;
+		}
+}
+/*各サイズ共通*/
+.ginza {
+	color:white;
+}
+
+/*=============================================================
+nav dead 休止中ナビアイテム
+=============================================================*/
+
+/*PC*/
+@media (min-width : 1025px ) {
+	.nvdead {
+		width:95% ;
+		margin:0 auto;
+		font-size:1.8rem;
+			color:lightblue;
+	}
+	.nvdead dl{
+		width:90%;
+		margin:0.3rem auto 0;
+		padding:0.3rem;	
+		overflow:auto;
+	}	
+
+	.nvdead dt{
+		float:left;
+		width:35%;
+		padding-top:0.7rem;
+		padding-right:1.5rem;
+		text-align:right;
+		font-size:1.0rem;
+	}
+	.nvdead dd{
+		float:left;
+		width:65%;
+		text-align:left;
+		}
+}
+/*タブレット*/
+@media ( min-width : 641px ) and (max-width : 1024px ){
+	.nvdead {
+	width:95% ;
+	margin:0 auto;
+		font-size:1.4rem;
+		color:lightblue;
+	}
+	.nvdead dl{
+		width:90%;
+		margin:0.3rem auto 0;
+		padding:0.3rem;	
+		overflow:auto;
+	}	
+	
+	.nvdead dt{
+		float:left;
+		width:30%;
+			padding-top:0.35rem;
+			padding-right:1.0rem;
+		text-align:right;
+		font-size:1.0rem;
+	}
+	.nvdead dd{
+		float:left;
+		width:70%;
+		text-align:left;
+		}
+}
+/*スマホサイズ*/
+@media (max-width : 640px ){
+	.nvdead {
+		width:95% ;
+		color:lightblue;
+		overflow:auto;
+	}
+	.nvdead dl{
+		width:90%;
+		margin:0.3rem auto 0;
+		overflow:auto;
+	}	
+	
+	.nvdead dt{
+		float:left;
+		width:30%;
+			padding-top:0.35rem;
+			padding-right:0.5rem;
+		
+		text-align:right;
+		font-size:1.0rem;
+	}
+	.nvdead dd{
+		float:left;
+		width:70%;
+			text-align:left;
+			font-size:1.4rem;
+		}
+}
+/*各サイズ共通*/
+
+
+/*=============================================================
+スライダー周り
+=============================================================*/
+.slider{
+    margin: 0 auto;
+	width: 100%;
+	opacity: 0.5;
+	transition: 3s;
+}
+.slick-initialized{
+	opacity: 1;
+}
+
+.slider img{
+    width:auto;
+    height:auto;
+    max-width:100%;
+	max-height:100%;
+	margin:0 auto;
+}
+
+/*slick setting*/
+.slick-prev:before,
+.slick-next:before {
+    color: #000;
+}
+
+/*=============================================================
+メーター類スタイル
+=============================================================*/
+
+/*LEDメーター　共通 1508*/
+
+.led_meter {
+	display:grid;
+	width:90%;
+	max-width:900px;
+	grid: 1rem 2.0rem / repeat(11, 1fr);/*左端のダミーLED(横方向の位置調整用)の分を含めて「11」*/
+	grid-gap: 3px;
+	justify-items: center;
+	align-items:center;
+	margin:1.8rem auto 1rem;
+	padding-right: 8.4%; /* 横位置調整のため、右にpaddingを追加。左には、ダミーのLED一個あり*/
+}
+
+.led {
+	grid-row:1/2;
+	height:1rem;
+	width:90%;
+	background-color:#9cf;
+	border-bottom: solid 2px gray;
+    border-right: solid 2px gray;
+	}
+	
+.led_meter p {/*10%以下と90％以上の文字*/
+	grid-row:2/3;
+	font-size:1.4rem;
+	white-space: nowrap;
+	color:white;
+}
+#scale_0 {grid-column:1/3;text-align:left;}
+#scale_50 {grid-column:6/8;}
+#scale_100 {grid-column:11/13;text-align:right;}
+	
+	
+/* LEDメーター　Extra large devices (large desktops, 1600px and up) */
+	@media (min-width: 1600px) {
+		.led_meter {
+	display:grid;
+	width:90%;
+	max-width:2000px;
+	grid: 3rem 4.0rem / repeat(11, 1fr);/*左端のダミーLED(横方向の位置調整用)の分を含めて「11」*/
+	grid-gap: 3px;
+	justify-items: center;
+	align-items:center;
+			margin:1.8rem auto 1rem;
+	padding-left: 5%;  /*横位置調整のため、右にpaddingを追加。左には、ダミーのLED一個あり*/
+}
+		
+	.led {
+		height:2.5rem;
+	}
+	.led_meter p {
+		font-size:5.0rem;
+	}
+	}	
+/*LEDメーター　PC*/
+@media (min-width : 1025px ) and (max-width : 1599px ){
+	.led {
+		height:1rem;
+	}
+	.led_meter p {
+		font-size:1.4rem;
+	}
+}
+
+/*LEDメーター　タブレット*/
+@media ( min-width : 641px ) and (max-width : 1024px ){
+	.led {
+		height:0.8rem;
+	}
+	.led_meter p {
+		font-size:1.2rem;
+	}
+	}
+/*LEDメーター　スマホ*/
+@media (max-width : 640px ){
+	.led {
+		height:0.5rem;
+	}
+	.led_meter p {
+	font-size:1.0rem;
+	}
+}
+
+/*レベルメーター　共通*/
+.level_meter {
+	display:grid;
+	width:80%;
+	max-width:800px;
+	grid: 10px / 6% 80% 14% ;
+	justify-content: center;
+	align-items:center;
+	margin:0.3rem auto 1rem;
+}
+.rect {
+	border:solid 1px lightgray;
+	text-align:left;
+}
+
+/*レベルメーター　PC*/
+@media (min-width : 1025px ) and (max-width : 1599px ) {
+.bar {
+	height:7px;
+	width:0;
+	//background-color:lightgreen;
+	}
+.level_meter p {
+	font-size:1.5rem;
+	color:gray;
+	}
+}
+/*レベルメーター　タブレット*/
+@media ( min-width : 641px ) and (max-width : 1024px ){
+.bar {
+	height:7px;
+	width:0;
+	//background-color:lightgreen;
+	}
+.level_meter p {
+	font-size:1.2rem;
+	color:gray;
+	}
+}
+/*レベルメーター　スマホ*/
+@media (max-width : 640px ){
+.bar {
+	height:5px;
+	width:0;
+	//background-color:lightgreen;
+}
+.level_meter p {
+	font-size:1.0rem;
+	color:gray;
+	}
+	}
+
+/*=============================================================
+グラフ（#charts）— 中央寄せ + 読みやすい高さ
+- 高さはコンテナで固定（Chart maintainAspectRatio:false）
+- Y軸 0〜50% に合わせて、従来100%時より縦を抑える
+=============================================================*/
+#charts.box {
+	width: 95%;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+	box-sizing: border-box;
+}
+#charts .custom-radio {
+	vertical-align: middle;
+}
+#charts .graph-day-picker {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+#graph_container {
+	position: relative;
+	width: 95%;
+	max-width: none;
+	/* スマホ: 毎時ラベル（斜め45°）が切れないよう余裕を確保 */
+	height: 250px;
+	margin: 0.4rem auto 0.6rem;
+	box-sizing: border-box;
+}
+#graph_container canvas,
+#graph {
+	display: block !important;
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 auto !important;
+}
+
+/*=============================================================
+天気パネル（カード UI — 参考: 地域天気ウィジェット）
+配置: ページ下端（#charts グラフの下・footer の上）
+幅: カメラ画像と同じ .box（width: 95%）に揃える
+=============================================================*/
+#weather_info.weather-panel {
+	width: 95%;
+	max-width: none;
+	box-sizing: border-box;
+	margin: 1.2rem auto 1.6rem;
+	padding: 0;
+	text-align: left;
+	background: transparent;
+	border: none;
+}
+#weather_info .wx-card {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0 auto;
+	padding: 1.1rem 1.25rem 0.85rem;
+	border-radius: 1.1rem;
+	color: #f4f7ff;
+	/* 参考UIの濃色カードを、サイト青トーンに寄せたグラデ */
+	background: linear-gradient(145deg, #3a3f78 0%, #2a2f5c 48%, #243050 100%);
+	box-shadow: 0 8px 22px rgba(0, 16, 48, 0.28);
+	overflow: hidden; /* 長文予報がカード外へはみ出さない */
+}
+#weather_info .wx-main {
+	display: grid;
+	grid-template-columns: minmax(5.5rem, 0.42fr) minmax(0, 0.58fr);
+	align-items: flex-start;
+	gap: 0.75rem;
+	min-width: 0;
+}
+#weather_info .wx-left {
+	min-width: 5.5rem; /* 地名が1文字幅に潰れ縦積みになるのを防ぐ */
+	max-width: none;
+}
+#weather_info .wx-right {
+	min-width: 0;
+	max-width: none;
+	text-align: right;
+	padding-top: 0.15rem;
+}
+#weather_info .wx-place {
+	margin: 0 0 0.15rem !important;
+	padding: 0 !important;
+	font-size: clamp(0.95rem, 3.2vw, 1.15rem) !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.02em;
+	color: #e8ecff !important;
+	opacity: 0.95;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#weather_info .wx-temp-line {
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1 !important;
+	font-weight: 700 !important;
+	color: #ffffff !important;
+	/* 現在気温は補助情報。天気アイコン・天気名より主張し過ぎない大きさにする */
+	font-size: clamp(2.45rem, 10.5vw, 3.15rem) !important;
+}
+#weather_info .wx-temp-line .wx-deg {
+	font-size: 0.55em;
+	font-weight: 600;
+	margin-left: 0.05em;
+	vertical-align: super;
+}
+#weather_info .wx-sky-row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 0.45rem;
+	max-width: 100%;
+	min-width: 0;
+}
+/* 右肩：現在の天気（アイコン＋文言）を大きく */
+#weather_info .wx-sky-icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	width: 3rem;
+	height: 3rem;
+}
+#weather_info .wx-sky-icon .wx-svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+#weather_info .wx-sky-text {
+	font-size: clamp(1.35rem, 5vw, 1.85rem) !important;
+	font-weight: 700 !important;
+	color: #f0f3ff !important;
+	/* 短いラベル想定。万一長文でもカード内で折り返す */
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: 100%;
+	line-height: 1.25 !important;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: normal;
+	text-align: right;
+}
+#weather_info .wx-sky-detail {
+	margin: 0.65rem 0 0 !important;
+	padding: 0.55rem 0.7rem !important;
+	border-left: 0.2rem solid rgba(255, 255, 255, 0.45);
+	font-size: clamp(0.9rem, 3vw, 1.05rem) !important;
+	font-weight: 500 !important;
+	line-height: 1.45 !important;
+	color: #dce4ff !important;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: normal;
+	text-align: left;
+}
+#weather_info .wx-sky-detail[hidden] {
+	display: none !important;
+}
+#weather_info .wx-minmax {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: clamp(1.05rem, 3.6vw, 1.3rem) !important;
+	font-weight: 600 !important;
+	color: #c8d0f0 !important;
+	line-height: 1.4 !important;
+}
+#weather_info .wx-mm-label {
+	opacity: 0.85;
+	margin-left: 0.55em;
+}
+#weather_info .wx-mm-label:first-child {
+	margin-left: 0;
+}
+#weather_info .wx-mm-val {
+	margin-left: 0.2em;
+	font-weight: 700;
+	color: #eef1ff;
+}
+#weather_info .wx-hourly {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: stretch;
+	gap: 0.25rem;
+	margin-top: 1.15rem;
+	padding-top: 1rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+#weather_info .wx-hour {
+	flex: 1 1 0;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	text-align: center;
+	min-width: 0;
+}
+/* 時間帯行：曜日＋時刻・アイコン・降水確率 */
+#weather_info .wx-hour-label {
+	font-size: clamp(0.78rem, 2.6vw, 0.95rem);
+	color: #c5cce8;
+	margin-bottom: 0.45rem;
+	font-weight: 600;
+	line-height: 1.25;
+	height: 2.5em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	white-space: normal;
+	word-break: keep-all;
+}
+#weather_info .wx-hour-icon {
+	display: flex;
+	flex: 0 0 2.6rem;
+	justify-content: center;
+	align-items: center;
+	height: 2.6rem;
+	margin-bottom: 0.4rem;
+}
+#weather_info .wx-hour-icon .wx-svg {
+	width: 2.4rem;
+	height: 2.4rem;
+}
+#weather_info .wx-hour-temp {
+	min-height: 1.35em;
+	font-size: clamp(1.15rem, 3.8vw, 1.45rem);
+	font-weight: 700;
+	color: #ffffff;
+}
+
+/* iPhone幅でも曜日選択を7個1列で保つ。 */
+@media (max-width: 640px) {
+	#charts .graph-day-picker {
+		justify-content: space-between;
+		gap: 0;
+		width: 100%;
+	}
+	#charts .custom-radio {
+		flex: 0 0 auto;
+		padding-left: 19px;
+		padding-right: 0;
+		font-size: 12px;
+		line-height: 16px;
+		white-space: nowrap;
+	}
+	#charts .custom-radio span {
+		line-height: 16px;
+	}
+	#charts .custom-radio-mark {
+		width: 16px;
+		height: 16px;
+	}
+	#charts .custom-radio-input:checked ~ .custom-radio-mark {
+		border-width: 4px;
+	}
+}
+#weather_info .wx-hourly-empty {
+	width: 100%;
+	margin: 0 !important;
+	text-align: center;
+	font-size: 0.85rem !important;
+	color: #c5cce8 !important;
+}
+#weather_info .wx-note {
+	margin: 0.75rem 0 0 !important;
+	padding: 0 !important;
+	font-size: clamp(0.65rem, 2.2vw, 0.78rem) !important;
+	font-weight: normal !important;
+	line-height: 1.35 !important;
+	color: #a8b2d4 !important;
+	opacity: 0.95;
+	text-align: left;
+}
+
+/* 狭い画面では気温列と長い天気文を縦積みにして、双方の横幅を確保する。 */
+@media (max-width: 480px) {
+	#weather_info .wx-main {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.65rem;
+	}
+	#weather_info .wx-right {
+		padding-top: 0;
+		text-align: left;
+	}
+	#weather_info .wx-sky-row {
+		justify-content: start;
+	}
+	#weather_info .wx-sky-text {
+		text-align: left;
+	}
+}
+
+/* 大画面PC（店舗モニター）— 他UI同様、画面幅に比例して天気も拡大 */
+@media (min-width: 1025px) and (max-width: 1599px) {
+	#weather_info.weather-panel {
+		margin: 1rem auto 1.2rem;
+	}
+	#weather_info .wx-card {
+		padding: 1.2rem 1.4rem 1rem;
+		border-radius: 1.2rem;
+	}
+	#weather_info .wx-place {
+		font-size: 1.5rem !important;
+	}
+	#weather_info .wx-temp-line {
+		font-size: 3.7rem !important;
+	}
+	#weather_info .wx-sky-icon {
+		width: 3.5rem;
+		height: 3.5rem;
+	}
+	#weather_info .wx-sky-text {
+		font-size: 2.25rem !important;
+	}
+	#weather_info .wx-sky-detail {
+		font-size: 1.35rem !important;
+		line-height: 1.5 !important;
+	}
+	#weather_info .wx-minmax {
+		font-size: 1.45rem !important;
+	}
+	#weather_info .wx-hour-label {
+		font-size: 1.05rem;
+	}
+	#weather_info .wx-hour-icon {
+		height: 2.8rem;
+	}
+	#weather_info .wx-hour-icon .wx-svg {
+		width: 2.6rem;
+		height: 2.6rem;
+	}
+	#weather_info .wx-hour-temp {
+		font-size: 1.55rem;
+	}
+	#weather_info .wx-note {
+		font-size: 0.95rem !important;
+	}
+	/* PC: 天気カードと同幅感・目盛0〜50＋斜めX軸が載る高さ */
+	#graph_container {
+		width: 95%;
+		max-width: none;
+		height: 320px;
+		min-height: 300px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	#charts.box {
+		margin-left: auto;
+		margin-right: auto;
+		text-align: center;
+	}
+}
+
+/* Extra large（1600px+ 店舗横型大画面） */
+@media (min-width: 1600px) {
+	#weather_info.weather-panel {
+		margin: 0.8rem auto 1rem;
+	}
+	#weather_info .wx-card {
+		padding: 1.4rem 1.8rem 1.1rem;
+		border-radius: 1.4rem;
+	}
+	#weather_info .wx-place {
+		font-size: 2.6rem !important;
+	}
+	#weather_info .wx-temp-line {
+		font-size: 5.6rem !important;
+	}
+	#weather_info .wx-sky-icon {
+		width: 5.2rem;
+		height: 5.2rem;
+	}
+	#weather_info .wx-sky-text {
+		font-size: 3.8rem !important;
+	}
+	#weather_info .wx-sky-detail {
+		font-size: 2.4rem !important;
+		line-height: 1.45 !important;
+	}
+	#weather_info .wx-minmax {
+		font-size: 2.4rem !important;
+	}
+	#weather_info .wx-hour-label {
+		font-size: 1.7rem;
+	}
+	#weather_info .wx-hour-icon {
+		height: 4rem;
+	}
+	#weather_info .wx-hour-icon .wx-svg {
+		width: 3.6rem;
+		height: 3.6rem;
+	}
+	#weather_info .wx-hour-temp {
+		font-size: 2.6rem;
+	}
+	#weather_info .wx-note {
+		font-size: 1.5rem !important;
+	}
+	#weather_info .wx-hourly {
+		margin-top: 1.4rem;
+		padding-top: 1.2rem;
+	}
+	/* 店舗横型: 幅は天気と同じ95%、大きい目盛でも0〜50が載る高さ */
+	#graph_container {
+		width: 95%;
+		max-width: none;
+		height: 40vh;
+		min-height: 360px;
+		max-height: 480px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	#charts.box {
+		padding-top: 0.4rem;
+		margin-left: auto;
+		margin-right: auto;
+		text-align: center;
+	}
+}

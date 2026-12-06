@@ -1,0 +1,10 @@
+# Runtime artifacts are generated outside the public web root.
+.snapshot.lock
+snapshot_meta.json
+data.json
+grf_data.json
+image1.jpg
+image2.jpg
+image3.jpg
+image4.jpg
+runtime/

@@ -1,0 +1,40 @@
+name: crowd-level-web
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DEMO_POSTGRES_PASSWORD:-demo-only-superuser}
+      POSTGRES_DB: crowd_demo
+    volumes:
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d crowd_demo"]
+      interval: 3s
+      retries: 20
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CROWD_DB_DSN: ${CROWD_DB_DSN:-pgsql:host=db;port=5432;dbname=crowd_demo}
+      CROWD_DB_USER: ${CROWD_DB_USER:-crowd_web}
+      CROWD_DB_PASSWORD: ${CROWD_DB_PASSWORD:-demo-only-password}
+      ZONE_BOARD_DATA_TIMEZONE: Asia/Tokyo
+      ZONE_BOARD_PROTOTYPE_RUNTIME_DIR: /var/www/html/zone-board-prototype-runtime
+      CROWD_WEATHER_AMEDAS_STATION_ID: ${CROWD_WEATHER_AMEDAS_STATION_ID:-44132}
+      CROWD_WEATHER_FORECAST_OFFICE: ${CROWD_WEATHER_FORECAST_OFFICE:-130000}
+      CROWD_WEATHER_FORECAST_AREA_CODE: ${CROWD_WEATHER_FORECAST_AREA_CODE:-130010}
+      CROWD_WEATHER_METAR_STATION: ${CROWD_WEATHER_METAR_STATION:-RJTT}
+    ports:
+      - "${CROWD_BIND_ADDRESS:-127.0.0.1}:${CROWD_HTTP_PORT:-18080}:80"
+    volumes:
+      - .:/var/www/html
+      - area-cam-runtime:/var/www/html/web/area-cameras/runtime
+      - zone-board-runtime:/var/www/html/zone-board-prototype-runtime
+
+volumes:
+  area-cam-runtime:
+  zone-board-runtime:
